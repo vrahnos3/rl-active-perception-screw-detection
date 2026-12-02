@@ -1,0 +1,48 @@
+workspace_path: C:/Users/panosvrachnos/Desktop/code
+laptop_metadata_path: controllers/laptop_database.json
+experiment_name: experiment_v4_100k
+log_dir: logs
+yolo_model: C:/Users/panosvrachnos/Desktop/code/YOLO/yolo_v2_weights/best.pt
+train:
+  total_timesteps: 100000
+  train_from_scratch: true
+  finetuning: false
+  resume_checkpoint: null
+  checkpoint_freq: 2500000
+  resume_vecnormalize: null
+  env:
+    visualize_detections: false
+    max_steps: 1024
+    control_mode: policy
+    mode: train
+    random_luminosity: true
+    set_luminosity: None
+    initial_confirmed_screws: None
+  ppo:
+    policy: MultiInputPolicy
+    n_steps: 2048
+    learning_rate: 0.0003
+    gamma: 0.99
+    batch_size: 64
+    target_kl: 0.1
+    clip_range: 0.2
+    gae_lambda: 0.95
+    vf_coef: 0.5
+    ent_coef: 0.001
+    device: cuda
+eval:
+  env:
+    visualize_detections: true
+    max_steps: 1024
+    control_mode: keyboard
+    mode: eval
+    laptop_name: null
+    laptop_version_id: null
+    scale: null
+    random_luminosity: false
+    set_luminosity: null
+    initial_confirmed_screws:
+    - false
+    - false
+    - false
+    - false
