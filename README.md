@@ -1,4 +1,4 @@
-# Active Screw Inspection with PPO
+# Active Screw Inspection with PPO and YOLO
 
 This project trains a PPO camera-control policy in Webots and evaluates inspection of laptop screw locations. During evaluation, a scripted scan estimates target locations before PPO inspects the unverified targets.
 
